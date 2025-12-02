@@ -1,0 +1,116 @@
+[project]
+name = "co-tong-map"
+version = "0.1.0"
+description = "fast-api project"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.121.1",
+]
+
+# ===== Ruff 설정 =====
+# 참고: https://docs.astral.sh/ruff/
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+]
+
+# Linting 규칙
+[tool.ruff.lint]
+select = [
+    "F",   # Pyflakes
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "I",   # isort (import 정렬)
+    "N",   # pep8-naming
+    "D",   # pydocstyle (docstring)
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "TCH", # flake8-type-checking
+    "PTH", # flake8-use-pathlib
+]
+
+ignore = [
+    "E501",    # line-too-long (formatter가 처리)
+    "D203",    # one-blank-line-before-class
+    "D213",    # multi-line-summary-second-line
+    "D100",    # Missing docstring in public module
+    "D104",    # Missing docstring in public package
+    "ANN",     # 모든 타입 주석 경고 비활성화
+    "ARG",     # 모든 함수 인수 관련 경고 비활성화
+    "B007",    # 루프 제어 변수가 사용되지 않음
+    "B009",    # getattr를 상수 속성 값으로 호출하지 않음
+    "B011",    # False를 assert하지 않음
+    "DTZ001",  # tzinfo 없이 datetime 호출
+    "DTZ007",  # 시간대 없이 datetime.strptime 호출
+    "DTZ011",  # date.today 호출
+    "D405",    # 섹션 이름의 대문자 처리 (TODO 및 NOTE와 관련된 버그)
+    "E501",    # 너무 긴 줄
+    "G004",    # f-string에서 로깅 사용
+    "PD013",   # pandas의 .stack 사용
+    "PLR0913", # 너무 많은 인수
+    "PTH103",  # os.makedirs
+    "PTH110",  # os.path.exists
+    "PTH113",  # os.path.isfile
+    "PTH118",  # os.path.join
+    "PTH123",  # builtin-open
+    "RET504",  # 불필요한 변수 할당
+    "S301",    # 의심스러운 pickle 사용
+    "S603",    # shell=True 없이 subprocess 실행
+    "S607",    # 잘못된 경로로 프로세스 시작
+    "TC002",   # typing 전용 서드파티 import
+    "E402",    # import가 파일 상단에 위치하지 않음
+    "BLE001",  # except의 세부 사항을 모른상태에서 처리하기
+    "E722",    # bare except허가해주기
+]
+
+# 파일별 예외
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401", "D104"] # unused import, docstring
+"tests/*" = ["D"]                # 테스트는 docstring 불필요
+"scripts/*" = ["T201"]            # print 문 허용
+
+# import 정렬 (isort 호환)
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+split-on-trailing-comma = true
+force-single-line = false
+force-wrap-aliases = false
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+# "google", "numpy", "pep257" 중 선택
+
+# Formatting (Black 호환)
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+# MyPy 설정 (타입 체킹)
+# 참고: https://mypy.readthedocs.io/en/stable/config_file.html
+[tool.mypy]
+python_version = "3.14"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = false
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_equality = true
+ignore_missing_imports = true
